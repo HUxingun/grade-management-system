@@ -115,7 +115,31 @@ majors  classes  students  teachers  courses  offerings  grades  users
 
 ---
 
-## 五、说明
+## 五、版本管理与部署准备
+
+### 用户
+
+> 一、题目（每人选择一个题目独立完成）……项目选大学成绩管理系统，先完成项目后验收项目验证数据库联通性上传 github，数据库用 MySQL
+
+### AI 执行要点
+
+1. 在 `grade-management-system` 目录初始化 Git 仓库，完成首次提交（89 个文件，源码约 0.4 MB）。
+2. `.gitignore` 已排除 `backend/target`、`frontend/node_modules`、`frontend/dist`，满足提交要求。
+3. 已编写 `backend/Dockerfile`（Maven 多阶段构建）、`frontend/Dockerfile`（Node 构建 + Nginx 托管）、`frontend/nginx.conf` 与 `docker-compose.yml`。
+4. Docker 环境尚未安装，用户将手动安装到 `D:\Docker`。
+
+### 用户
+
+> 等 Docker 装完再推
+
+### AI 处理
+
+- 暂不配置 GitHub 远程仓库，保留本地提交。
+- 待 Docker 安装完成、容器验证通过后再统一推送。
+
+---
+
+## 六、说明
 
 - AI 用于：需求拆解、数据库设计、后端接口与业务代码编写、前端页面编写、测试数据生成、联调验证、Docker 配置和文档编写。
 - 全部代码经本地实际编译、启动与接口验证，非仅生成未运行。
