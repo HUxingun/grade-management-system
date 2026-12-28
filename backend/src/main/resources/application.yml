@@ -1,0 +1,41 @@
+server:
+  port: ${SERVER_PORT:8080}
+  servlet:
+    encoding:
+      charset: UTF-8
+      force: true
+
+spring:
+  application:
+    name: grade-management-system
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/grade_management?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true}
+    username: ${DB_USERNAME:sa}
+    password: ${DB_PASSWORD:ABCD1379}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+  jpa:
+    hibernate:
+      ddl-auto: none
+    open-in-view: false
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: false
+        jdbc:
+          time_zone: Asia/Shanghai
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: Asia/Shanghai
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:grade-management-system-jwt-secret-key-please-change-in-production}
+    expire-hours: ${JWT_EXPIRE_HOURS:12}
+
+logging:
+  level:
+    root: info
+    com.example.gms: info

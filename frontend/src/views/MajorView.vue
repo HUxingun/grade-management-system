@@ -1,0 +1,111 @@
+<template>
+  <div>
+    <div class="page-header">
+      <div>
+        <h2 class="page-title">专业管理</h2>
+        <p class="page-desc">维护学院开设的专业信息</p>
+      </div>
+      <el-button type="primary" @click="openCreate">新增专业</el-button>
+    </div>
+
+    <div class="panel">
+      <el-table :data="rows" v-loading="loading" stripe>
+        <el-table-column prop="code" label="专业代码" width="120" />
+        <el-table-column prop="name" label="专业名称" min-width="180" />
+        <el-table-column prop="college" label="所属学院" min-width="140" />
+        <el-table-column prop="duration" label="学制" width="90" />
+        <el-table-column prop="degree" label="学位类型" min-width="120" />
+        <el-table-column label="操作" width="150">
+          <template #default="{ row }">
+            <el-button link type="primary" @click="openEdit(row)">编辑</el-button>
+            <el-button link type="danger" @click="remove(row)">删除</el-button>
+          </template>
+        </el-table-column>
+      </el-table>
+    </div>
+
+    <el-dialog v-model="visible" :title="form.id ? '编辑专业' : '新增专业'" width="480px">
+      <el-form :model="form" label-width="90px">
+        <el-form-item label="专业代码">
+          <el-input v-model="form.code" placeholder="如 080901" />
+        </el-form-item>
+        <el-form-item label="专业名称">
+          <el-input v-model="form.name" />
+        </el-form-item>
+        <el-form-item label="所属学院">
+          <el-input v-model="form.college" />
+        </el-form-item>
+        <el-form-item label="学制">
+          <el-input-number v-model="form.duration" :min="2" :max="8" />
+        </el-form-item>
+        <el-form-item label="学位类型">
+          <el-input v-model="form.degree" />
+        </el-form-item>
+      </el-form>
+      <template #footer>
+        <el-button @click="visible = false">取消</el-button>
+        <el-button type="primary" :loading="saving" @click="submit">保存</el-button>
+      </template>
+    </el-dialog>
+  </div>
+</template>
+
+<script setup>
+import { onMounted, reactive, ref } from 'vue'
+import { ElMessage, ElMessageBox } from 'element-plus'
+import { majorApi } from '../api'
+
+const rows = ref([])
+const loading = ref(false)
+const saving = ref(false)
+const visible = ref(false)
+const form = reactive({ id: null, code: '', name: '', college: '', duration: 4, degree: '工学学士' })
+
+async function load() {
+  loading.value = true
+  try {
+    rows.value = (await majorApi.list()).data
+  } finally {
+    loading.value = false
+  }
+}
+
+function openCreate() {
+  Object.assign(form, { id: null, code: '', name: '', college: '', duration: 4, degree: '工学学士' })
+  visible.value = true
+}
+
+function openEdit(row) {
+  Object.assign(form, row)
+  visible.value = true
+}
+
+async function submit() {
+  if (!form.code || !form.name) {
+    ElMessage.warning('请填写专业代码和名称')
+    return
+  }
+  saving.value = true
+  try {
+    if (form.id) {
+      await majorApi.update(form.id, form)
+    } else {
+      await majorApi.create(form)
+    }
+    ElMessage.success('保存成功')
+    visible.value = false
+    load()
+  } finally {
+    saving.value = false
+  }
+}
+
+async function remove(row) {
+  await ElMessageBox.confirm(`确定删除专业「${row.name}」吗？`, '提示', { type: 'warning' })
+  await majorApi.remove(row.id)
+  ElMessage.success('删除成功')
+  load()
+}
+
+onMounted(load)
+</script>
