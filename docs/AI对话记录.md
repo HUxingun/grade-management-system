@@ -157,7 +157,28 @@ majors  classes  students  teachers  courses  offerings  grades  users
 
 ---
 
-## 七、说明
+## 七、Docker Desktop D 盘可用性验证
+
+### 用户
+
+> 我重装在C盘了，你看看可不可以用
+
+随后用户更正：
+
+> 说错了，D盘，别装回去了
+
+### AI 执行要点
+
+1. 确认实际安装目录为 `D:\Docker\DockerDesktop`，未移动或重新安装到 C 盘。
+2. Docker 初次启动失败，界面报错为无法创建 `D:\Docker\wsl`，具体原因是 `Access is denied`。
+3. 保留 D 盘安装位置，仅为 `D:\Docker\wsl` 添加当前 Windows 用户的完全控制权限，随后成功启动 Docker 引擎。
+4. 首次运行 `hello-world` 时 Docker Hub 连接超时；验证镜像加速地址可访问后，在 Docker 的 `daemon.json` 中配置 `https://docker.m.daocloud.io`。
+5. 最终验证结果：Docker Engine 29.10.2、存储驱动 overlayfs、Linux 容器、Compose v5.8.1。
+6. `docker run --rm hello-world` 已成功拉取镜像并运行，确认 Docker 可以正常使用。
+
+---
+
+## 八、说明
 
 - AI 用于：需求拆解、数据库设计、后端接口与业务代码编写、前端页面编写、测试数据生成、联调验证、Docker 配置和文档编写。
 - 全部代码经本地实际编译、启动与接口验证，非仅生成未运行。
