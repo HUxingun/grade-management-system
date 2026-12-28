@@ -139,7 +139,25 @@ majors  classes  students  teachers  courses  offerings  grades  users
 
 ---
 
-## 六、说明
+## 六、Docker Desktop 安装调整
+
+### 用户
+
+> https://chat.deepseek.com/share/soozq7v8ln7oo8pfyz 现在是这么个情况你帮我把它装到C盘里去
+
+### AI 执行要点
+
+1. 阅读共享对话，确认问题是 Docker 安装目录曾被手动移动，系统卸载记录仍指向旧位置，并出现 `Missing package flag`。
+2. 检查本机状态：卸载记录仍指向已不存在的用户目录，WSL 尚未安装，安装包不在下载目录。
+3. 官网直接下载被连接重置，BITS 下载受系统策略限制，改用 Windows Package Manager（winget）安装。
+4. 清除失效的 Docker Desktop 卸载记录后，通过 `winget install Docker.DockerDesktop` 安装 Docker Desktop 4.103.0。
+5. 已确认安装位置为 `C:\Program Files\Docker\Docker`，Docker CLI 版本为 29.10.2。
+6. 执行 `wsl.exe --install --no-distribution` 安装 WSL 组件，WSL 版本为 3.0.5.0，默认版本为 2。
+7. 当前 WSL 2 仍提示虚拟化或“虚拟机平台”未完全生效，需要重启后继续验证；未自动重启电脑，也尚未执行项目的 `docker compose up`。
+
+---
+
+## 七、说明
 
 - AI 用于：需求拆解、数据库设计、后端接口与业务代码编写、前端页面编写、测试数据生成、联调验证、Docker 配置和文档编写。
 - 全部代码经本地实际编译、启动与接口验证，非仅生成未运行。
