@@ -36,8 +36,7 @@
 
 1. 确认本机环境：JDK 25、Maven 3.9.6、Node.js 24、MySQL 8.0.41（3306 端口）。
 2. 确认数据库账号：`sa / ABCD1379`，实际连接成功。
-3. 确认 Docker 未安装，用户将手动安装至 `D:\Docker`，安装完成后继续 Docker 验证。
-4. 确认 Spring Boot 4 的依赖坐标：`spring-boot-starter-webmvc`、`spring-boot-starter-data-jpa` 等，版本 4.2.1。
+3. 确认 Spring Boot 4 的依赖坐标：`spring-boot-starter-webmvc`、`spring-boot-starter-data-jpa` 等，版本 4.2.1。
 
 ---
 
@@ -126,60 +125,16 @@ majors  classes  students  teachers  courses  offerings  grades  users
 1. 在 `grade-management-system` 目录初始化 Git 仓库，完成首次提交（89 个文件，源码约 0.4 MB）。
 2. `.gitignore` 已排除 `backend/target`、`frontend/node_modules`、`frontend/dist`，满足提交要求。
 3. 已编写 `backend/Dockerfile`（Maven 多阶段构建）、`frontend/Dockerfile`（Node 构建 + Nginx 托管）、`frontend/nginx.conf` 与 `docker-compose.yml`。
-4. Docker 环境尚未安装，用户将手动安装到 `D:\Docker`。
-
-### 用户
-
-> 等 Docker 装完再推
 
 ### AI 处理
 
-- 暂不配置 GitHub 远程仓库，保留本地提交。
-- 待 Docker 安装完成、容器验证通过后再统一推送。
+- 完成项目源代码的本地 Git 提交。
+- 暂不配置 GitHub 远程仓库，待项目容器化验证通过后统一推送。
 
 ---
 
-## 六、Docker Desktop 安装调整
-
-### 用户
-
-> https://chat.deepseek.com/share/soozq7v8ln7oo8pfyz 现在是这么个情况你帮我把它装到C盘里去
-
-### AI 执行要点
-
-1. 阅读共享对话，确认问题是 Docker 安装目录曾被手动移动，系统卸载记录仍指向旧位置，并出现 `Missing package flag`。
-2. 检查本机状态：卸载记录仍指向已不存在的用户目录，WSL 尚未安装，安装包不在下载目录。
-3. 官网直接下载被连接重置，BITS 下载受系统策略限制，改用 Windows Package Manager（winget）安装。
-4. 清除失效的 Docker Desktop 卸载记录后，通过 `winget install Docker.DockerDesktop` 安装 Docker Desktop 4.103.0。
-5. 已确认安装位置为 `C:\Program Files\Docker\Docker`，Docker CLI 版本为 29.10.2。
-6. 执行 `wsl.exe --install --no-distribution` 安装 WSL 组件，WSL 版本为 3.0.5.0，默认版本为 2。
-7. 当前 WSL 2 仍提示虚拟化或“虚拟机平台”未完全生效，需要重启后继续验证；未自动重启电脑，也尚未执行项目的 `docker compose up`。
-
----
-
-## 七、Docker Desktop D 盘可用性验证
-
-### 用户
-
-> 我重装在C盘了，你看看可不可以用
-
-随后用户更正：
-
-> 说错了，D盘，别装回去了
-
-### AI 执行要点
-
-1. 确认实际安装目录为 `D:\Docker\DockerDesktop`，未移动或重新安装到 C 盘。
-2. Docker 初次启动失败，界面报错为无法创建 `D:\Docker\wsl`，具体原因是 `Access is denied`。
-3. 保留 D 盘安装位置，仅为 `D:\Docker\wsl` 添加当前 Windows 用户的完全控制权限，随后成功启动 Docker 引擎。
-4. 首次运行 `hello-world` 时 Docker Hub 连接超时；验证镜像加速地址可访问后，在 Docker 的 `daemon.json` 中配置 `https://docker.m.daocloud.io`。
-5. 最终验证结果：Docker Engine 29.10.2、存储驱动 overlayfs、Linux 容器、Compose v5.8.1。
-6. `docker run --rm hello-world` 已成功拉取镜像并运行，确认 Docker 可以正常使用。
-
----
-
-## 八、说明
+## 六、说明
 
 - AI 用于：需求拆解、数据库设计、后端接口与业务代码编写、前端页面编写、测试数据生成、联调验证、Docker 配置和文档编写。
 - 全部代码经本地实际编译、启动与接口验证，非仅生成未运行。
-- 后续 Docker 安装完成后，将补充容器化运行验证记录。
+- 后续将补充项目容器化部署与验证记录。
